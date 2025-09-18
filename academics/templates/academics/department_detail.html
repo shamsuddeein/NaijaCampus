@@ -1,0 +1,48 @@
+{% extends "academics/base.html" %}
+
+{% block title %}{{ department.name }} - NaijaCampus{% endblock %}
+
+{% block content %}
+<div class="glass-effect p-8 rounded-2xl shadow-lg">
+    <a href="{% url 'faculty_detail' department.faculty.slug %}" class="inline-block text-blue-300 hover:text-white mb-6">&larr; Back to {{ department.faculty.name }}</a>
+
+    <h1 class="text-4xl md:text-5xl font-bold text-white border-b border-white/20 pb-4 mb-6">{{ department.name }}</h1>
+
+    <!-- Past Questions Section -->
+    <div class="mt-8">
+        <h2 class="text-3xl font-bold text-white mb-4">Past Questions</h2>
+        {% if past_questions %}
+            <div class="space-y-4">
+                {% for pq in past_questions %}
+                    <div class="glass-effect p-6 rounded-lg">
+                        <a href="{{ pq.file.url }}" target="_blank" class="font-semibold text-lg text-blue-300 hover:underline">{{ pq.course_title }} - {{ pq.year }}</a>
+                        <p class="text-sm text-gray-400 mt-1">Click to download/view PDF</p>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="text-gray-400">No past questions have been uploaded for this department yet.</p>
+        {% endif %}
+    </div>
+
+    <!-- Project Topics Section -->
+    <div class="mt-12">
+        <h2 class="text-3xl font-bold text-white mb-4">Project Topics</h2>
+        {% if project_topics %}
+            <div class="space-y-4">
+                {% for topic in project_topics %}
+                    <div class="glass-effect p-6 rounded-lg">
+                        <h3 class="font-semibold text-lg text-white">{{ topic.title }}</h3>
+                        {% if topic.description %}
+                            <p class="text-gray-300 mt-2">{{ topic.description }}</p>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="text-gray-400">No project topics have been added for this department yet.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+

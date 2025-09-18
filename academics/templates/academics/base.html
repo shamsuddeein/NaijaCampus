@@ -1,0 +1,51 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}NaijaCampus{% endblock %}</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Apply our new, more stylish font */
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        /* Custom styles for the frosted glass effect */
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.05); /* Made it more subtle */
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-gray-900 via-blue-900 to-gray-800 text-gray-200 flex flex-col min-h-screen">
+
+    <!-- UPGRADED HEADER: More solid blur, better for scrolling -->
+    <header class="bg-gray-900/50 backdrop-blur-lg sticky top-0 z-50 border-b border-white/10">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="{% url 'home' %}" class="text-3xl font-bold tracking-wider text-white hover:text-blue-300 transition-colors duration-300">NaijaCampus</a>
+            <!-- We can add more nav links here later -->
+        </nav>
+    </header>
+
+    <main class="container mx-auto px-6 py-8 flex-grow">
+        <!-- The content of each page will be injected here -->
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="bg-gray-900/30 mt-auto">
+        <div class="container mx-auto px-6 py-4 text-center text-gray-400">
+            <p>&copy; 2025 NaijaCampus. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
+

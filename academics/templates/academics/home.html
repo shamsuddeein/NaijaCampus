@@ -1,0 +1,27 @@
+{% extends "academics/base.html" %}
+
+{% block title %}Your Gateway to Academic Excellence - NaijaCampus{% endblock %}
+
+{% block content %}
+<div class="glass-effect p-8 rounded-2xl shadow-lg text-center">
+    <h1 class="text-4xl md:text-5xl font-bold text-white mb-4">Unlock Your Academic Potential</h1>
+    <p class="text-lg text-gray-300 mb-10 max-w-3xl mx-auto">Access a vast, curated library of past questions, project materials, and essential resources from top institutions across Nigeria.</p>
+
+    <div class="mt-8">
+        <h2 class="text-3xl font-bold text-white mb-6">Find Your Institution</h2>
+
+        {% if universities %}
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {% for university in universities %}
+                    <a href="{% url 'university_detail' university.slug %}" class="block glass-effect p-6 rounded-lg hover:bg-white/20 transition-all duration-300 transform hover:-translate-y-1">
+                        <h3 class="font-bold text-xl text-white">{{ university.name }}</h3>
+                    </a>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="text-gray-400">No institutions have been added to the site yet.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+
